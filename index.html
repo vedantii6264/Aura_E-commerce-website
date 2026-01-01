@@ -3,147 +3,511 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AURA WINTER | Premium Accessories</title>
+    <title>AURA | Bold Luxury</title>
+    <!-- Google Fonts: Playfair for elegance, Montserrat for bold modernism -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,900&family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+     <style>
+        /* BOLD & SEDUCTIVE PALETTE */
+        :root {
+            --obsidian: #0A0A0A;
+            --crimson: #8B0000;
+            --midnight: #4A0404;
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --gray: #1A1A1A;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
 
-    <!-- External CSS -->
-    <link rel="stylesheet" href="style.css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--obsidian);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- MULTI-PAGE LOGIC (CSS ONLY) --- */
+        .page-toggle { display: none; }
+        .page-content { display: none; min-height: 100vh; }
+
+        #home-toggle:checked ~ .content-wrapper #home-page,
+        #shop-toggle:checked ~ .content-wrapper #shop-page,
+        #category-toggle:checked ~ .content-wrapper #category-page,
+        #contact-toggle:checked ~ .content-wrapper #contact-page {
+            display: block;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            height: 90px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--midnight);
+           backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px); /* Safari support */
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: var(--white);
+            background: linear-gradient(to right, var(--white), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links { display: flex; gap: 30px; }
+
+        .nav-label {
+            cursor: pointer;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.6);
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-label:hover { color: var(--crimson); }
+
+        #home-toggle:checked ~ header label[for="home-toggle"],
+        #shop-toggle:checked ~ header label[for="shop-toggle"],
+        #category-toggle:checked ~ header label[for="category-toggle"],
+        #contact-toggle:checked ~ header label[for="contact-toggle"] {
+            color: var(--gold);
+        }
+        
+        #home-toggle:checked ~ header label[for="home-toggle"]::after,
+        #shop-toggle:checked ~ header label[for="shop-toggle"]::after,
+        #category-toggle:checked ~ header label[for="category-toggle"]::after,
+        #contact-toggle:checked ~ header label[for="contact-toggle"]::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)),
+                        url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(transparent, var(--obsidian));
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3.5rem, 12vw, 8rem);
+            margin-bottom: 5px;
+            line-height: 0.85;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn {
+            padding: 20px 50px;
+            background-color: var(--crimson);
+            color: var(--white);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 0;
+            transition: var(--transition);
+            display: inline-block;
+            border: 1px solid var(--crimson);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- SECTIONS --- */
+        .section-padding { padding: 100px 0; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 20px; }
+        .title-group { text-align: center; margin-bottom: 60px; }
+        .title-group h2 { font-size: 3.5rem; margin-bottom: 10px; text-transform: uppercase; }
+        .title-group span { color: var(--crimson); font-weight: 700; text-transform: uppercase; letter-spacing: 5px; font-size: 0.9rem; }
+
+        /* --- CATEGORIES GRID --- */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .cat-item {
+            height: 450px;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--gray);
+            border: 1px solid #222;
+        }
+
+        .cat-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            transition: var(--transition);
+            filter: saturate(0.5);
+        }
+
+        .cat-info {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            z-index: 2;
+        }
+
+        .cat-info h3 { font-size: 2rem; margin-bottom: 5px; color: var(--white); }
+
+        .cat-item:hover img { opacity: 1; transform: scale(1.1); filter: saturate(1); }
+
+        .cat-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(139, 0, 0, 0.4));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .cat-item:hover .cat-overlay { opacity: 1; }
+
+        /* --- PRODUCTS --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background-color: var(--gray);
+            position: relative;
+            transition: var(--transition);
+            border: 1px solid #222;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 20px 40px rgba(139, 0, 0, 0.3);
+            border-color: var(--crimson);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            filter: grayscale(80%);
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img { filter: grayscale(0%); }
+
+        .product-details { padding: 30px; text-align: center; }
+        .product-price { display: block; font-size: 1.6rem; font-weight: 900; color: var(--gold); margin: 10px 0; }
+
+        /* --- CONTACT PAGE --- */
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--gray);
+            padding: 50px;
+            border: 1px solid var(--midnight);
+        }
+
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; margin-bottom: 10px; font-weight: 700; color: var(--gold); }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            background: var(--obsidian);
+            border: 1px solid #333;
+            color: white;
+            font-family: inherit;
+        }
+
+        input:focus { border-color: var(--crimson); outline: none; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #050505;
+            padding: 100px 0 40px;
+            border-top: 1px solid var(--midnight);
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 25px; text-transform: uppercase; letter-spacing: 2px; }
+        .footer-col ul li { list-style: none; margin-bottom: 12px; opacity: 0.5; transition: var(--transition); }
+        .footer-col ul li:hover { opacity: 1; color: var(--crimson); cursor: pointer;}
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .cat-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 4rem; }
+            nav { padding: 0 20px; }
+            .nav-links { gap: 15px; }
+        }
+    </style>
 </head>
 <body>
 
-    <!-- HEADER -->
+    <!-- MULTI-PAGE RADIOS -->
+    <input type="radio" name="page" id="home-toggle" class="page-toggle" checked>
+    <input type="radio" name="page" id="shop-toggle" class="page-toggle">
+    <input type="radio" name="page" id="category-toggle" class="page-toggle">
+    <input type="radio" name="page" id="contact-toggle" class="page-toggle">
+
+    <!-- NAVIGATION BAR -->
     <header>
-        <div class="container nav-wrapper">
-            <a href="#" class="logo">AURA</a>
-            <nav class="nav-links">
-                <a href="#">Home</a>
-                <a href="#shop">Shop</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-            </nav>
-            <div class="nav-icons">
+        <nav>
+            <label for="home-toggle" class="logo" style="cursor:pointer">AURA</label>
+            <div class="nav-links">
+                <label for="home-toggle" class="nav-label">Home</label>
+                <label for="shop-toggle" class="nav-label">Shop</label>
+                <label for="category-toggle" class="nav-label">Categories</label>
+                <label for="contact-toggle" class="nav-label">Contact</label>
+            </div>
+            <div class="nav-icons" style="display:flex; gap:20px; font-size: 1.2rem; cursor:pointer;">
                 <span>🛒</span>
                 <span>👤</span>
             </div>
-        </div>
+        </nav>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <div class="container hero-content">
-            <h1>Winter Essentials Collection 2025</h1>
-            <p>Luxury winter accessories crafted for warmth, elegance, and style.</p>
-            <a href="#shop" class="btn">Shop Now</a>
-        </div>
-    </section>
-
-    <!-- PRODUCTS -->
-    <section class="container" id="shop">
-        <div class="section-title">
-            <h2>Featured Collection</h2>
-            <p>Handpicked winter must-haves</p>
-        </div>
-
-        <div class="product-grid">
-            <article class="product-card">
-                <div class="product-image"></div>
-                <div class="product-info">
-                    <h3>Cashmere Scarf</h3>
-                    <span class="price">₹ 2,499</span>
-                    <button class="add-btn">Add to Bag</button>
+    <div class="content-wrapper">
+        
+        <!-- HOME PAGE -->
+        <main id="home-page" class="page-content">
+            <section class="hero">
+                <div class="hero-content">
+                    <p>The Essence of Obsession</p>
+                    <h1>STRIKINGLY<br>BOLD</h1>
+                    <label for="shop-toggle" class="btn">Shop The Collection</label>
                 </div>
-            </article>
+            </section>
 
-            <article class="product-card">
-                <div class="product-image"></div>
-                <div class="product-info">
-                    <h3>Wool Beanie</h3>
-                    <span class="price">₹ 1,299</span>
-                    <button class="add-btn">Add to Bag</button>
+            <section class="section-padding container">
+                <div class="title-group">
+                    <span>Exclusive Preview</span>
+                    <h2>Seasonal Edit</h2>
                 </div>
-            </article>
-
-            <article class="product-card">
-                <div class="product-image"></div>
-                <div class="product-info">
-                    <h3>Leather Gloves</h3>
-                    <span class="price">₹ 1,899</span>
-                    <button class="add-btn">Add to Bag</button>
+                <div class="cat-grid">
+                    <div class="cat-item">
+                        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&q=80&w=800" alt="New Arrivals">
+                        <div class="cat-overlay"></div>
+                        <div class="cat-info">
+                            <h3>Haute Couture</h3>
+                            <label for="shop-toggle" style="color:var(--gold); font-weight:700; cursor:pointer;">Shop Now →</label>
+                        </div>
+                    </div>
+                    <div class="cat-item">
+                        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=800" alt="Accessories">
+                        <div class="cat-overlay"></div>
+                        <div class="cat-info">
+                            <h3>Accessories</h3>
+                            <label for="shop-toggle" style="color:var(--gold); font-weight:700; cursor:pointer;">Shop Now →</label>
+                        </div>
+                    </div>
+                    <div class="cat-item">
+                        <!-- Branded Sneaker Image Applied Here -->
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=800" alt="Footwear">
+                        <div class="cat-overlay"></div>
+                        <div class="cat-info">
+                            <h3>Footwear</h3>
+                            <label for="shop-toggle" style="color:var(--gold); font-weight:700; cursor:pointer;">Shop Now →</label>
+                        </div>
+                    </div>
                 </div>
-            </article>
+            </section>
+        </main>
 
-            <article class="product-card">
-                <div class="product-image"></div>
-                <div class="product-info">
-                    <h3>Winter Coat</h3>
-                    <span class="price">₹ 8,999</span>
-                    <button class="add-btn">Add to Bag</button>
+        <!-- CATEGORIES PAGE -->
+        <main id="category-page" class="page-content">
+            <section class="section-padding container">
+                <div class="title-group">
+                    <span>Explore Universe</span>
+                    <h2>Our Collections</h2>
                 </div>
-            </article>
-        </div>
-    </section>
+                <div class="cat-grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));">
+                    <div class="cat-item">
+                        <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&q=80&w=800" alt="Men">
+                        <div class="cat-info"><h3>Men</h3><label for="shop-toggle" style="color:var(--gold); cursor:pointer;">Discover</label></div>
+                    </div>
+                    <div class="cat-item">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=800" alt="Women">
+                        <div class="cat-info"><h3>Women</h3><label for="shop-toggle" style="color:var(--gold); cursor:pointer;">Discover</label></div>
+                    </div>
+                    <div class="cat-item">
+                        <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&q=80&w=800" alt="Tech">
+                        <div class="cat-info"><h3>Tech</h3><label for="shop-toggle" style="color:var(--gold); cursor:pointer;">Discover</label></div>
+                    </div>
+                </div>
+            </section>
+        </main>
 
-    <!-- WHY CHOOSE US -->
-    <section class="features">
-        <div class="container features-grid">
-            <div>
-                <h3>Premium Wool</h3>
-                <p>Ethically sourced and ultra-soft materials.</p>
-            </div>
-            <div>
-                <h3>Cold Protection</h3>
-                <p>Designed for extreme winter conditions.</p>
-            </div>
-            <div>
-                <h3>Elegant Design</h3>
-                <p>Minimalist European-inspired aesthetics.</p>
-            </div>
-            <div>
-                <h3>Made for India</h3>
-                <p>Perfect for Indian winter climates.</p>
-            </div>
-        </div>
-    </section>
+        <!-- SHOP PAGE -->
+        <main id="shop-page" class="page-content">
+            <section class="section-padding container">
+                <div class="title-group">
+                    <span>Curated Pieces</span>
+                    <h2>The Vault</h2>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=600" alt="Obsidian Tote Bag" class="product-img">
+                        <div class="product-details">
+                            <h3>Obsidian Leather Tote</h3>
+                            <span class="product-price">$650</span>
+                            <button class="btn" style="width:100%">Add to bag</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=600" alt="Oud Noir Watch" class="product-img">
+                        <div class="product-details">
+                            <h3>Oud Noir Skeleton Watch</h3>
+                            <span class="product-price">$1,299</span>
+                            <button class="btn" style="width:100%">Add to bag</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=800" alt="Sneakers" class="product-img">
+                        <div class="product-details">
+                            <h3>Gold Shadow Runners</h3>
+                            <span class="product-price">$310</span>
+                            <button class="btn" style="width:100%">Add to bag</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
 
-    <!-- NEWSLETTER -->
-    <section class="newsletter">
-        <div class="container">
-            <h2>Join the Aura Club</h2>
-            <p>Get updates on new arrivals & exclusive offers</p>
-            <form class="newsletter-form">
-                <input type="email" placeholder="Enter your email">
-                <button class="btn white">Subscribe</button>
-            </form>
-        </div>
-    </section>
+        <!-- CONTACT PAGE -->
+        <main id="contact-page" class="page-content">
+            <section class="section-padding container">
+                <div class="title-group">
+                    <span>Get In Touch</span>
+                    <h2>Concierge Service</h2>
+                </div>
+                <div class="contact-form">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="Identity...">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="secure@aura.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea rows="5" placeholder="Your inquiry for the elite..."></textarea>
+                    </div>
+                    <button class="btn" style="width:100%">Initiate Request</button>
+                </div>
+            </section>
+        </main>
+
+    </div>
 
     <!-- FOOTER -->
-    <footer id="contact">
-        <div class="container footer-grid">
-            <div>
-                <h3>AURA</h3>
-                <p>Premium winter accessories brand.</p>
+    <footer>
+        <div class="container">
+            <div class="footer-flex">
+                <div class="footer-col">
+                    <span class="logo footer-logo">AURA</span>
+                    <p style="max-width:300px; opacity:0.6;">Redefining luxury with a bold, dark, and seductive aesthetic. For those who dare to stand out.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigate</h4>
+                    <ul>
+                        <li><label for="home-toggle">Home</label></li>
+                        <li><label for="shop-toggle">Shop</label></li>
+                        <li><label for="category-toggle">Categories</label></li>
+                        <li><label for="contact-toggle">Contact</label></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Social</h4>
+                    <ul>
+                        <li>Instagram</li>
+                        <li>Exhibition</li>
+                    </ul>
+                </div>
             </div>
-            <div>
-                <h4>Company</h4>
-                <p>About</p>
-                <p>Careers</p>
-                <p>Sustainability</p>
-            </div>
-            <div>
-                <h4>Support</h4>
-                <p>Shipping</p>
-                <p>Returns</p>
-                <p>FAQ</p>
-            </div>
-            <div>
-                <h4>Contact</h4>
-                <p>Email: hello@aurawinter.com</p>
-                <p>Phone: +91 98765 43210</p>
-            </div>
+            <p style="text-align:center; opacity:0.3; font-size:0.8rem; letter-spacing:3px; font-weight:700;">&copy; 2026 AURA GLOBAL LIMITED. EST. IN SHADOWS.</p>
         </div>
-        <p class="copyright">
-            © 2025 AURA WINTER. All Rights Reserved.
-        </p>
     </footer>
 
 </body>
